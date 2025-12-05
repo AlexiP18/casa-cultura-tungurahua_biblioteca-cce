@@ -19,7 +19,7 @@ log.txt
 
 # Ionic
 /.ionic
-/www
+# /www  # Comentado - necesitamos www/ para deploy en CPanel
 /platforms
 /plugins
 
@@ -31,8 +31,14 @@ log.txt
 
 # Node
 /node_modules
+server/node_modules
 npm-debug.log
 yarn-error.log
+
+# Environment files (NEVER commit these!)
+.env
+server/.env
+*.env.local
 
 # IDEs and editors
 .idea/

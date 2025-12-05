@@ -1,0 +1,22 @@
+---
+deployment:
+  tasks:
+    # ============================================
+    # DEPLOY BIBLIOTECA CCN TUNGURAHUA - CPANEL
+    # ============================================
+    
+    # 1. Copiar archivos del Frontend (www/) a public_html/app/
+    - export DEPLOYPATH=/home/$USER/public_html/app
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R www/* $DEPLOYPATH/
+    
+    # 2. Copiar archivos del Backend (server/) a public_html/api/
+    - export APIPATH=/home/$USER/public_html/api
+    - /bin/mkdir -p $APIPATH
+    - /bin/cp -R server/* $APIPATH/
+    
+    # 3. Instalar dependencias del backend
+    - cd $APIPATH && /usr/local/bin/npm install --production
+    
+    # 4. Reiniciar aplicación Node.js (si existe)
+    - touch $APIPATH/tmp/restart.txt 2>/dev/null || true
