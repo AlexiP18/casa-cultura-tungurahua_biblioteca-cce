@@ -1,0 +1,25 @@
+<app-header title="Configuración" [showCloseSessionButton]="true"></app-header>
+<ion-content class="ion-padding">
+  <ion-button expand="block" (click)="cambiarContrasena()">
+    <ion-icon slot="start" name="key-outline"></ion-icon>
+    Cambiar Contraseña
+  </ion-button>
+
+  <!-- Ocultar opciones de backup en versión web -->
+  <ion-text color="medium" *ngIf="isWebVersion" class="ion-padding">
+    <p><ion-icon name="information-circle-outline"></ion-icon> Las funciones de respaldo de base de datos no están disponibles en la versión web. Los datos se almacenan de forma segura en el servidor.</p>
+  </ion-text>
+
+  <!-- Estas opciones solo para versión de escritorio -->
+  <ng-container *ngIf="!isWebVersion">
+    <ion-button expand="block" color="secondary" (click)="hacerRespaldo()">
+      <ion-icon slot="start" name="download-outline"></ion-icon>
+      Hacer Respaldo
+    </ion-button>
+
+    <ion-button expand="block" color="tertiary" (click)="cargarRespaldo()">
+      <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
+      Cargar Respaldo
+    </ion-button>
+  </ng-container>
+</ion-content>
