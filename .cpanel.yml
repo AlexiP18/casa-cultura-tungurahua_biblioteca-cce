@@ -5,13 +5,13 @@ deployment:
     # DEPLOY BIBLIOTECA CCN TUNGURAHUA - CPANEL
     # ============================================
 
-    # 1. Copiar archivos del Frontend (www/) a public_html/app/
-    - export DEPLOYPATH=/home/$USER/public_html/app
+    # 1. Copiar archivos del Frontend (www/) a public_html/app_cce/
+    - export DEPLOYPATH=/home/$USER/public_html/app_cce
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R www/* $DEPLOYPATH/
 
-    # 2. Copiar archivos del Backend (server/) a public_html/api/
-    - export APIPATH=/home/$USER/public_html/api
+    # 2. Copiar archivos del Backend (server/) a public_html/api_cce/
+    - export APIPATH=/home/$USER/public_html/api_cce
     - /bin/mkdir -p $APIPATH
     - /bin/cp -R server/* $APIPATH/
 

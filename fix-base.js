@@ -12,11 +12,11 @@ try {
     html = html.replace('<base href="/">', '<base href="./">');
     fs.writeFileSync(filePath, html, 'utf8');
     console.log('✅ Reemplazo de <base href="/"> por <base href="./"> realizado con éxito.');
-  } else if (html.includes('<base href="/app/">')) {
+  } else if (html.includes('<base href="/app_cce/">')) {
     // Para Web: ya está correctamente configurado para CPanel
-    console.log('✅ Base href configurado para web (/app/). No se requieren cambios.');
+    console.log('✅ Base href configurado para web (/app_cce/). No se requieren cambios.');
   } else {
-    console.warn('⚠️ No se encontró <base href="/"> ni <base href="/app/"> en www/index.html');
+    console.warn('⚠️ No se encontró <base href="/"> ni <base href="/app_cce/"> en www/index.html');
   }
 } catch (err) {
   console.error('❌ Error al procesar www/index.html:', err);

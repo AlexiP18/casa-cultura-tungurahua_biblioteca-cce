@@ -19,7 +19,7 @@
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "baseHref": "/app/",
+            "baseHref": "/app_cce/",
             "assets": [
               {
                 "glob": "**/*",
@@ -37,7 +37,7 @@
           },
           "configurations": {
             "production": {
-              "baseHref": "/app/",
+              "baseHref": "/app_cce/",
               "budgets": [
                 {
                   "type": "initial",
