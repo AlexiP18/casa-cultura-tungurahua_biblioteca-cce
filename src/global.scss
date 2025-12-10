@@ -54,6 +54,68 @@ ion-select-option {
   background-color: #ffffff !important;
 }
 
+/* Popover/Alert de ion-select con fondo blanco */
+ion-popover {
+  --background: #ffffff !important;
+}
+
+ion-popover ion-content {
+  --background: #ffffff !important;
+}
+
+ion-popover ion-item {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+  color: #000000 !important;
+}
+
+ion-popover ion-label {
+  color: #000000 !important;
+}
+
+ion-popover ion-radio {
+  --color: #000000 !important;
+  --color-checked: #3880ff !important;
+}
+
+/* Alert de ion-select (modo alert) */
+ion-alert {
+  --background: #ffffff !important;
+}
+
+ion-alert .alert-wrapper {
+  background: #ffffff !important;
+}
+
+ion-alert .alert-title,
+ion-alert .alert-message,
+ion-alert .alert-button,
+ion-alert .alert-radio-label,
+ion-alert .alert-checkbox-label {
+  color: #000000 !important;
+}
+
+ion-alert .alert-radio-group,
+ion-alert .alert-checkbox-group {
+  background: #ffffff !important;
+}
+
+ion-alert button.alert-button {
+  color: #3880ff !important;
+}
+
+/* Action Sheet (si se usa) */
+ion-action-sheet {
+  --background: #ffffff !important;
+  --color: #000000 !important;
+}
+
+ion-action-sheet .action-sheet-title,
+ion-action-sheet .action-sheet-button {
+  color: #000000 !important;
+  background: #ffffff !important;
+}
+
 /* Forzar texto negro en TODAS las tablas */
 table,
 table *,
