@@ -31,6 +31,9 @@ const corsOptions = {
 };
 app.use(cors(corsOptions));
 
+// Prefijo de API configurable (para CPanel)
+const API_PREFIX = process.env.API_PREFIX || '/api';
+
 // Rate limiting - prevenir ataques de fuerza bruta
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutos
@@ -39,7 +42,7 @@ const limiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
 });
-app.use('/api/', limiter);
+app.use(`${API_PREFIX}/`, limiter);
 
 // Rate limiting más estricto para login
 const loginLimiter = rateLimit({
@@ -47,7 +50,7 @@ const loginLimiter = rateLimit({
   max: 10,
   message: { success: false, message: 'Demasiados intentos de login' }
 });
-app.use('/api/auth/login', loginLimiter);
+app.use(`${API_PREFIX}/auth/login`, loginLimiter);
 
 // Body parser
 app.use(express.json({ limit: '10mb' }));
@@ -66,26 +69,27 @@ if (process.env.NODE_ENV === 'development') {
 // ============ RUTAS ============
 
 // Ruta de health check
-app.get('/api/health', (req, res) => {
+app.get(`${API_PREFIX}/health`, (req, res) => {
   res.json({
     success: true,
     message: 'API funcionando correctamente',
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    apiPrefix: API_PREFIX
   });
 });
 
 // Rutas de la API
-app.use('/api/auth', authRoutes);
-app.use('/api/books', booksRoutes);
-app.use('/api/users', usersRoutes);
-app.use('/api/prestamos', prestamosRoutes);
+app.use(`${API_PREFIX}/auth`, authRoutes);
+app.use(`${API_PREFIX}/books`, booksRoutes);
+app.use(`${API_PREFIX}/users`, usersRoutes);
+app.use(`${API_PREFIX}/prestamos`, prestamosRoutes);
 
 // Servir archivos estáticos del frontend (después del build)
 app.use(express.static('public'));
 
 // Ruta catch-all para SPA (enviar index.html para cualquier ruta no API)
 app.get('*', (req, res) => {
-  if (!req.path.startsWith('/api')) {
+  if (!req.path.startsWith(API_PREFIX)) {
     res.sendFile(__dirname + '/public/index.html');
   } else {
     res.status(404).json({
@@ -98,7 +102,7 @@ app.get('*', (req, res) => {
 // ============ MANEJO DE ERRORES ============
 
 // Error 404 para rutas API no encontradas
-app.use('/api/*', (req, res) => {
+app.use(`${API_PREFIX}/*`, (req, res) => {
   res.status(404).json({
     success: false,
     message: 'Endpoint no encontrado'
@@ -145,16 +149,16 @@ const startServer = async () => {
       console.log('╚══════════════════════════════════════════════╝');
       console.log('');
       console.log('Endpoints disponibles:');
-      console.log(`  GET    /api/health           - Health check`);
-      console.log(`  POST   /api/auth/login       - Login`);
-      console.log(`  POST   /api/auth/change-password - Cambiar contraseña`);
-      console.log(`  GET    /api/books            - Listar libros`);
-      console.log(`  GET    /api/books/search     - Buscar libros`);
-      console.log(`  POST   /api/books            - Crear libro`);
-      console.log(`  PUT    /api/books/:id        - Actualizar libro`);
-      console.log(`  DELETE /api/books/:id        - Eliminar libro`);
-      console.log(`  GET    /api/users            - Listar usuarios`);
-      console.log(`  GET    /api/prestamos        - Listar préstamos`);
+      console.log(`  GET    ${API_PREFIX}/health           - Health check`);
+      console.log(`  POST   ${API_PREFIX}/auth/login       - Login`);
+      console.log(`  POST   ${API_PREFIX}/auth/change-password - Cambiar contraseña`);
+      console.log(`  GET    ${API_PREFIX}/books            - Listar libros`);
+      console.log(`  GET    ${API_PREFIX}/books/search     - Buscar libros`);
+      console.log(`  POST   ${API_PREFIX}/books            - Crear libro`);
+      console.log(`  PUT    ${API_PREFIX}/books/:id        - Actualizar libro`);
+      console.log(`  DELETE ${API_PREFIX}/books/:id        - Eliminar libro`);
+      console.log(`  GET    ${API_PREFIX}/users            - Listar usuarios`);
+      console.log(`  GET    ${API_PREFIX}/prestamos        - Listar préstamos`);
       console.log('');
     });
 
