@@ -35,3 +35,36 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/* ============================================
+   ESTILOS PERSONALIZADOS GLOBALES
+   ============================================ */
+
+/* Forzar texto negro en selects de Ionic */
+ion-select {
+  color: #000000 !important;
+  --color: #000000 !important;
+}
+
+ion-select-option {
+  color: #000000 !important;
+}
+
+/* Forzar texto negro en las filas de las tablas */
+table tbody tr,
+table tbody tr td,
+ion-item,
+ion-label {
+  color: #000000 !important;
+}
+
+/* Asegurar que los inputs también tengan texto negro */
+ion-input {
+  color: #000000 !important;
+  --color: #000000 !important;
+}
+
+ion-textarea {
+  color: #000000 !important;
+  --color: #000000 !important;
+}
