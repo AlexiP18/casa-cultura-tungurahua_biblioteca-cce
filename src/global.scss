@@ -40,14 +40,18 @@
    ESTILOS PERSONALIZADOS GLOBALES
    ============================================ */
 
-/* Forzar texto negro en selects de Ionic */
+/* Forzar texto negro y fondo blanco en selects de Ionic */
 ion-select {
   color: #000000 !important;
   --color: #000000 !important;
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 ion-select-option {
   color: #000000 !important;
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 /* Forzar texto negro en TODAS las tablas */
