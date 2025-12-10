@@ -16,9 +16,9 @@ export class Tab2Page{
   @ViewChild('fileInput', { static: false }) fileInput!: ElementRef<HTMLInputElement>;
 
   constructor(
-    private utils: UtilsService, 
-    private toastCtrl: ToastController, 
-    private alertCtrl: AlertController, 
+    private utils: UtilsService,
+    private toastCtrl: ToastController,
+    private alertCtrl: AlertController,
     private cdr: ChangeDetectorRef,
     private loadingCtrl: LoadingController
   ) {
@@ -35,7 +35,7 @@ export class Tab2Page{
   scrollToTop() {
     this.content.scrollToTop(300);
   }
-  
+
   books: Book[] = [];
   filteredBooks: Book[] = [];
   searchTerm: string = '';
@@ -66,7 +66,7 @@ export class Tab2Page{
       this.cdr.detectChanges();
     };
   }
-  
+
   async addBook(){
     let success = await this.utils.presentModal({
       component: AddUpdateBookComponent,
@@ -215,13 +215,13 @@ export class Tab2Page{
   // Método que se ejecuta cuando se selecciona un archivo
   async onFileSelected(event: any) {
     const file: File = event.target.files[0];
-    
+
     if (!file) return;
 
     // Validar extensión
     const validExtensions = ['.csv', '.xlsx', '.xls'];
     const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
-    
+
     if (!validExtensions.includes(fileExtension)) {
       const toast = await this.toastCtrl.create({
         message: 'Por favor selecciona un archivo CSV o Excel (.csv, .xlsx, .xls)',
@@ -242,17 +242,17 @@ export class Tab2Page{
     try {
       // Leer el archivo como texto (para CSV)
       const fileContent = await this.readFileAsText(file);
-      
+
       // Parsear CSV
       const books = this.parseCSV(fileContent);
-      
+
       if (books.length === 0) {
         throw new Error('No se encontraron libros válidos en el archivo');
       }
 
       // Enviar al backend
       const result = await window.electronAPI.importBooks(books);
-      
+
       await loading.dismiss();
 
       if (result.success) {
@@ -303,14 +303,14 @@ export class Tab2Page{
 
     // Obtener headers
     const headers = lines[0].split(',').map(h => h.trim().replace(/"/g, ''));
-    
+
     const books: any[] = [];
     const bookMap = new Map<number, any>();
 
     // Procesar cada línea (empezando desde 1, saltando el header)
     for (let i = 1; i < lines.length; i++) {
       const values = this.parseCSVLine(lines[i]);
-      
+
       if (values.length < 5) continue; // Validar que tenga al menos los campos necesarios
 
       const codigo = parseInt(values[0]) || 0;
@@ -351,7 +351,7 @@ export class Tab2Page{
 
     for (let i = 0; i < line.length; i++) {
       const char = line[i];
-      
+
       if (char === '"') {
         inQuotes = !inQuotes;
       } else if (char === ',' && !inQuotes) {
@@ -361,7 +361,7 @@ export class Tab2Page{
         current += char;
       }
     }
-    
+
     result.push(current.trim());
     return result;
   }

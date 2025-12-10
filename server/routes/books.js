@@ -213,10 +213,10 @@ router.post('/import', [
   body('books.*.ejemplares').optional().isInt({ min: 0 })
 ], validate, async (req, res) => {
   const connection = await pool.getConnection();
-  
+
   try {
     const { books } = req.body;
-    
+
     if (!books || books.length === 0) {
       return res.status(400).json({
         success: false,

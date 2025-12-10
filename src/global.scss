@@ -53,6 +53,8 @@ ion-select-option {
 /* Forzar texto negro en las filas de las tablas */
 table tbody tr,
 table tbody tr td,
+table thead tr,
+table thead tr th,
 ion-item,
 ion-label {
   color: #000000 !important;
@@ -67,4 +69,21 @@ ion-input {
 ion-textarea {
   color: #000000 !important;
   --color: #000000 !important;
+}
+
+/* Modales con fondo claro */
+ion-modal {
+  --background: #f5f5f5 !important;
+}
+
+ion-modal ion-content {
+  --background: #ffffff !important;
+}
+
+ion-modal ion-header {
+  --background: #ffffff !important;
+}
+
+ion-modal ion-toolbar {
+  --background: #ffffff !important;
 }
