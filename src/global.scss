@@ -86,17 +86,21 @@ ion-label * {
   --color: #000000 !important;
 }
 
-/* Asegurar que los inputs también tengan texto negro */
+/* Asegurar que los inputs también tengan texto negro y fondo blanco */
 ion-input,
 ion-input input {
   color: #000000 !important;
   --color: #000000 !important;
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 ion-textarea,
 ion-textarea textarea {
   color: #000000 !important;
   --color: #000000 !important;
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 /* Forzar texto negro en ion-content */
@@ -111,6 +115,19 @@ ion-modal {
 
 ion-modal ion-content {
   --background: #ffffff !important;
+}
+
+/* Inputs dentro de modales con fondo blanco */
+ion-modal ion-item {
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+ion-modal ion-input,
+ion-modal ion-textarea,
+ion-modal ion-select {
+  --background: #ffffff !important;
+  background-color: #ffffff !important;
 }
 
 ion-modal ion-header {
