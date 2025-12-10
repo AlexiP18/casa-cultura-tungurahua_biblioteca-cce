@@ -50,24 +50,57 @@ ion-select-option {
   color: #000000 !important;
 }
 
-/* Forzar texto negro en las filas de las tablas */
+/* Forzar texto negro en TODAS las tablas */
+table,
+table *,
+table tbody,
 table tbody tr,
 table tbody tr td,
+table thead,
 table thead tr,
 table thead tr th,
-ion-item,
-ion-label {
+.table,
+.table * {
   color: #000000 !important;
 }
 
-/* Asegurar que los inputs también tengan texto negro */
-ion-input {
+/* Fondo claro para las tablas */
+table tbody tr {
+  background-color: #ffffff !important;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f8f9fa !important;
+}
+
+table thead tr {
+  background-color: #e9ecef !important;
+}
+
+/* Forzar texto negro en ion-item y labels */
+ion-item,
+ion-item *,
+ion-label,
+ion-label * {
   color: #000000 !important;
   --color: #000000 !important;
 }
 
-ion-textarea {
+/* Asegurar que los inputs también tengan texto negro */
+ion-input,
+ion-input input {
   color: #000000 !important;
+  --color: #000000 !important;
+}
+
+ion-textarea,
+ion-textarea textarea {
+  color: #000000 !important;
+  --color: #000000 !important;
+}
+
+/* Forzar texto negro en ion-content */
+ion-content {
   --color: #000000 !important;
 }
 
