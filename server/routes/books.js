@@ -201,4 +201,94 @@ router.delete('/:id', async (req, res) => {
   }
 });
 
+// POST /api/books/import - Importar múltiples libros desde CSV
+router.post('/import', [
+  body('books').isArray().withMessage('Se requiere un array de libros'),
+  body('books.*.id').optional().isInt().withMessage('ID debe ser un número'),
+  body('books.*.titulo').notEmpty().withMessage('Título es requerido'),
+  body('books.*.autor').optional().isString(),
+  body('books.*.estanteria').optional().isString(),
+  body('books.*.fila').optional().isString(),
+  body('books.*.caja').optional().isString(),
+  body('books.*.ejemplares').optional().isInt({ min: 0 })
+], validate, async (req, res) => {
+  const connection = await pool.getConnection();
+  
+  try {
+    const { books } = req.body;
+    
+    if (!books || books.length === 0) {
+      return res.status(400).json({
+        success: false,
+        message: 'No se proporcionaron libros para importar'
+      });
+    }
+
+    await connection.beginTransaction();
+
+    let imported = 0;
+    let updated = 0;
+    const errors = [];
+
+    for (const book of books) {
+      try {
+        // Verificar si el libro ya existe
+        const [existing] = await connection.query(
+          'SELECT id, ejemplares FROM books WHERE id = ?',
+          [book.id]
+        );
+
+        if (existing.length > 0) {
+          // Actualizar libro existente (sumar ejemplares)
+          await connection.query(
+            'UPDATE books SET ejemplares = ejemplares + ?, titulo = ?, autor = ?, estanteria = ? WHERE id = ?',
+            [book.ejemplares || 1, book.titulo, book.autor || 'N/A', book.estanteria || 'N/A', book.id]
+          );
+          updated++;
+        } else {
+          // Insertar nuevo libro
+          await connection.query(
+            'INSERT INTO books (id, titulo, autor, estanteria, fila, caja, ejemplares, prestados) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            [
+              book.id,
+              book.titulo,
+              book.autor || 'N/A',
+              book.estanteria || 'N/A',
+              book.fila || 'N/A',
+              book.caja || 'N/A',
+              book.ejemplares || 1,
+              0
+            ]
+          );
+          imported++;
+        }
+      } catch (error) {
+        errors.push({
+          book: book.titulo || book.id,
+          error: error.message
+        });
+      }
+    }
+
+    await connection.commit();
+
+    res.json({
+      success: true,
+      imported,
+      updated,
+      errors,
+      message: `Importación exitosa: ${imported} libros nuevos, ${updated} actualizados${errors.length > 0 ? `, ${errors.length} errores` : ''}`
+    });
+  } catch (error) {
+    await connection.rollback();
+    console.error('Error al importar libros:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Error al importar libros: ' + error.message
+    });
+  } finally {
+    connection.release();
+  }
+});
+
 module.exports = router;

@@ -67,7 +67,11 @@ export function initializeElectronAPIAdapter(apiService: ApiService) {
       apiService.exportDatabase(),
 
     importDatabase: () =>
-      apiService.importDatabase()
+      apiService.importDatabase(),
+
+    // Importar libros desde CSV
+    importBooks: (books: any[]) =>
+      apiService.importBooks(books)
   };
 
   console.log('✅ Adaptador de API Electron inicializado (usando API REST)');

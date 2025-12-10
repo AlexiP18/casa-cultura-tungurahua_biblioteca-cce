@@ -9,6 +9,7 @@ declare global {
       getBook: (offset:number, limit:number, filterField: string, filterValue: string) => Promise<any>;
       updateBook: (book: any) => Promise<any>;
       deleteBook: (bookId: number) => Promise<any>;
+      importBooks: (books: any[]) => Promise<any>;
       getUsers: (offset: number, limit: number) => Promise<any>;
       getUser: (offset: number, limit: number, filterField: string, filterValue: string) => Promise<any>;
       insertUser: (user: any) => Promise<any>;

@@ -560,3 +560,41 @@ ipcMain.handle('importDatabase', async (event) => {
   fs.copyFileSync(filePaths[0], dbPath);
   return { success: true, message: 'Base de datos importada correctamente' };
 });
+
+// Importar múltiples libros desde CSV
+ipcMain.handle('importBooks', async (event, books) => {
+  try {
+    // Llamar al endpoint de importación
+    const response = await fetch(`${API_BASE}/books/import`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${currentToken}`
+      },
+      body: JSON.stringify({ books })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data.message || 'Error al importar libros'
+      };
+    }
+
+    return {
+      success: true,
+      imported: data.imported,
+      updated: data.updated,
+      errors: data.errors,
+      message: data.message
+    };
+  } catch (error) {
+    console.error('Error al importar libros:', error);
+    return {
+      success: false,
+      message: 'Error al importar libros: ' + error.message
+    };
+  }
+});

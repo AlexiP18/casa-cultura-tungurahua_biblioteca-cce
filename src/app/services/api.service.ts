@@ -91,6 +91,14 @@ export class ApiService {
     );
   }
 
+  async importBooks(books: any[]): Promise<any> {
+    return firstValueFrom(
+      this.http.post(`${this.apiUrl}/books/import`, { books }, {
+        headers: this.getHeaders()
+      })
+    );
+  }
+
   // ============ USERS ============
 
   async getUsers(offset: number, limit: number): Promise<any> {

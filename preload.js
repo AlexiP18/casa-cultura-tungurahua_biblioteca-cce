@@ -21,4 +21,5 @@ contextBridge.exposeInMainWorld('electronAPI', {
   changePassword: (passwordActual, passwordNueva) => ipcRenderer.invoke('changePassword', passwordActual, passwordNueva),
   exportDatabase: () => ipcRenderer.invoke('exportDatabase'),
   importDatabase: () => ipcRenderer.invoke('importDatabase'),
+  importBooks: (books) => ipcRenderer.invoke('importBooks', books),
 });
