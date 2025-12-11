@@ -196,6 +196,26 @@ ion-modal ion-select {
   background-color: #ffffff !important;
 }
 
+/* Cards dentro de modales con fondo blanco (para selector de Usuario y Libro) */
+ion-modal ion-card {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+}
+
+ion-modal ion-card-content {
+  --background: #ffffff !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+ion-modal ion-card ion-label,
+ion-modal ion-card small,
+ion-modal ion-card div {
+  color: #000000 !important;
+}
+
 ion-modal ion-header {
   --background: #ffffff !important;
 }
