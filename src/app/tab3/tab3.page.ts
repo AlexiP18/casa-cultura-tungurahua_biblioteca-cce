@@ -28,7 +28,7 @@ export class Tab3Page {
   scrollToTop() {
     this.content.scrollToTop(300);
   }
-  
+
   users: User[] = [];
   filteredUsers: User[] = [];
   searchTerm: string = '';
@@ -36,6 +36,11 @@ export class Tab3Page {
   limit = 25; // Número de usuarios a cargar por petición
   loading = false;
   selectedFilter: string = 'id'; // Filtro por defecto
+  viewMode: 'cards' | 'table' = 'cards'; // Vista por defecto en móvil
+
+  toggleView() {
+    this.viewMode = this.viewMode === 'cards' ? 'table' : 'cards';
+  }
 
 
   async editUser(user: User) {
@@ -49,10 +54,10 @@ export class Tab3Page {
       this.users = [];
       this.filteredUsers = [];
       await this.loadMore();
-      this.cdr.detectChanges();     
+      this.cdr.detectChanges();
     };
   }
-  
+
   async addUser(){
     let success = await this.utils.presentModal({
       component: AddUpdateUserComponent,
@@ -71,7 +76,7 @@ export class Tab3Page {
       this.filteredUsers = [];
       await this.loadMore();
       this.cdr.detectChanges();
-    } 
+    }
   }
 
   async loadMore(event?: any) {
@@ -188,5 +193,25 @@ export class Tab3Page {
     this.loading = false;
   }
 }
+
+  // Métodos para contacto
+  openWhatsApp(celular: string) {
+    if (!celular) return;
+    // Limpiar el número de caracteres no numéricos
+    const cleanNumber = celular.replace(/\D/g, '');
+    // Agregar código de país Ecuador (+593) si no lo tiene
+    const fullNumber = cleanNumber.startsWith('593') ? cleanNumber : '593' + cleanNumber.replace(/^0/, '');
+    window.open(`https://wa.me/${fullNumber}`, '_system');
+  }
+
+  makeCall(celular: string) {
+    if (!celular) return;
+    window.open(`tel:${celular}`, '_system');
+  }
+
+  sendEmail(correo: string) {
+    if (!correo) return;
+    window.open(`mailto:${correo}`, '_system');
+  }
 
 }

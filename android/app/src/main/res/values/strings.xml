@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Biblioteca CCN Tungurahua</string>
+    <string name="title_activity_main">Biblioteca CCN Tungurahua</string>
+    <string name="package_name">com.culturatungurahua.biblioteca</string>
+    <string name="custom_url_scheme">com.culturatungurahua.biblioteca</string>
+</resources>

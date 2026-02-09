@@ -43,6 +43,11 @@ export class Tab2Page{
   limit = 25; // Número de libros a cargar por petición
   loading = false;
   selectedFilter: string = 'id'; // Filtro por defecto
+  viewMode: 'cards' | 'table' = 'cards'; // Vista por defecto en móvil
+
+  toggleView() {
+    this.viewMode = this.viewMode === 'cards' ? 'table' : 'cards';
+  }
 
 
 

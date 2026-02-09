@@ -1,31 +1,35 @@
 import { NgModule } from '@angular/core';
 import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+import { authGuard, loginGuard } from './guards/auth.guard';
 
 const routes: Routes = [
   {
     path: '',
     redirectTo: 'login',
-    pathMatch: 'full'     // asegura que coincida exactamente con ''
+    pathMatch: 'full'
   },
   {
     path: 'login',
     loadChildren: () => import('./login/login.module')
-      .then(m => m.LoginPageModule)
+      .then(m => m.LoginPageModule),
+    canActivate: [loginGuard]  // Redirige a tabs si ya está autenticado
   },
   {
     path: 'tabs',
     loadChildren: () => import('./tabs/tabs.module')
-      .then(m => m.TabsPageModule)
+      .then(m => m.TabsPageModule),
+    canActivate: [authGuard]  // Protege la ruta - requiere autenticación
+  },
+  {
+    path: 'config',
+    loadChildren: () => import('./config/config.module').then(m => m.ConfigPageModule),
+    canActivate: [authGuard]  // Protege la ruta - requiere autenticación
   },
   // Comodín: cualquier otra ruta vuelve a login
   {
     path: '**',
     redirectTo: 'login'
-  },  {
-    path: 'config',
-    loadChildren: () => import('./config/config.module').then( m => m.ConfigPageModule)
-  },
-
+  }
 ];
 @NgModule({
   imports: [

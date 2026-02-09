@@ -1,0 +1,33 @@
+ion-tab-bar {
+    --background: #ffffff;
+    border-top: 1px solid #e0e0e0;
+    height: 60px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+ion-tab-button {
+    --color: #888888;
+    /* Color inactivo (Gris) */
+    --color-selected: var(--ion-color-secondary);
+    /* Color activo (Azul Oscuro Institucional) */
+    --background: transparent;
+
+    /* Animación suave */
+    transition: all 0.2s ease;
+}
+
+ion-tab-button[aria-selected="true"] {
+    transform: translateY(-2px);
+
+    ion-icon {
+        color: var(--ion-color-secondary);
+        font-size: 26px;
+        filter: drop-shadow(0 2px 4px rgba(29, 86, 149, 0.2));
+        /* Sombra suave azul */
+    }
+
+    ion-label {
+        color: var(--ion-color-secondary);
+        font-weight: 700;
+    }
+}

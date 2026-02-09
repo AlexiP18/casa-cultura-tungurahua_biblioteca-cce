@@ -14,36 +14,52 @@
       <ion-icon slot="start" name="add-circle-outline"></ion-icon>
       Nuevo Préstamo
     </ion-button>
+    <ion-button expand="full" size="medium" color="medium" shape="round" class="view-toggle-btn" (click)="toggleView()">
+      <ion-icon slot="start" [name]="viewMode === 'cards' ? 'grid-outline' : 'list-outline'"></ion-icon>
+      {{ viewMode === 'cards' ? 'Ver Tabla' : 'Ver Cards' }}
+    </ion-button>
   </div>
-  <ion-grid class="table">
-    <ion-row class="header-row">
-      <ion-col size="1" class="first"><strong>Código</strong></ion-col>
-      <ion-col size="3"><strong>Libro</strong></ion-col>
-      <ion-col size="2"><strong>Usuario</strong></ion-col>
-      <ion-col size="1.5"><strong>Fecha Préstamo</strong></ion-col>
-      <ion-col size="1.5"><strong>Fecha Devolución</strong></ion-col>
-      <ion-col size="1"><strong>Estado</strong></ion-col>
-      <ion-col size="2"><strong>Acciones</strong></ion-col>
-    </ion-row>
+  <div class="table-container" [class.table-mode]="viewMode === 'table'">
+    <ion-grid class="table" [class.force-table]="viewMode === 'table'">
+      <ion-row class="header-row">
+        <ion-col size="0.8" class="first"><strong>Código</strong></ion-col>
+        <ion-col size="2.5"><strong>Libro</strong></ion-col>
+        <ion-col size="2"><strong>Usuario</strong></ion-col>
+        <ion-col size="1.7"><strong>Fecha Préstamo</strong></ion-col>
+        <ion-col size="1.7"><strong>Fecha Devolución</strong></ion-col>
+        <ion-col size="1.3"><strong>Estado</strong></ion-col>
+        <ion-col size="2"><strong>Acciones</strong></ion-col>
+      </ion-row>
 
-    <ion-row *ngFor="let prestamo of filteredPrestamos" class="rows ion-align-items-center">
-      <ion-col size="1" class="first">{{ prestamo.id }}</ion-col>
-      <ion-col size="3">{{ prestamo.libro.titulo }} - {{prestamo.libro.id}}</ion-col>
-      <ion-col size="2">{{ prestamo.usuario.apellidos + " " + prestamo.usuario.nombres }} - {{prestamo.usuario.cedula}} </ion-col>
-      <ion-col size="1.5"> {{ prestamo.fechaPrestamo }}</ion-col>
-      <ion-col size="1.5">{{ prestamo.fechaDevolucion }}</ion-col>
-      <ion-col size="1" *ngIf="!prestamo.fechaDevolucion"><ion-badge mode="ios" color="tertiary">Activo</ion-badge></ion-col>
-      <ion-col size="1" *ngIf="prestamo.fechaDevolucion"><ion-badge mode="ios">Finalizado</ion-badge></ion-col>
-      <ion-col size="2">
-        <ion-button color="tertiary" shape="round" (click)="editPrestamo(prestamo)">
-          <ion-icon name="create-outline"></ion-icon>
-        </ion-button>
-        <ion-button color="primary" shape="round"  (click)="confirmDelete(prestamo)" *ngIf="!prestamo.fechaDevolucion">
-          <ion-icon name="trash-outline"></ion-icon>
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+      <ion-row *ngFor="let prestamo of filteredPrestamos" class="rows ion-align-items-center">
+        <ion-col size="0.8" class="first" data-label="Código:">{{ prestamo.id }}</ion-col>
+        <ion-col size="2.5" data-label="Libro:">{{ prestamo.libro.titulo }} - {{prestamo.libro.id}}</ion-col>
+        <ion-col size="2" data-label="Usuario:">{{ prestamo.usuario.apellidos + " " + prestamo.usuario.nombres }} - {{prestamo.usuario.cedula}} </ion-col>
+        <ion-col size="1.7" data-label="F. Préstamo:"> {{ prestamo.fechaPrestamo }}</ion-col>
+        <ion-col size="1.7" data-label="F. Devolución:">{{ prestamo.fechaDevolucion || 'Pendiente' }}</ion-col>
+        <ion-col size="1.3" data-label="Estado:" *ngIf="!prestamo.fechaDevolucion"><ion-badge mode="ios" color="tertiary">Activo</ion-badge></ion-col>
+        <ion-col size="1.3" data-label="Estado:" *ngIf="prestamo.fechaDevolucion"><ion-badge mode="ios">Finalizado</ion-badge></ion-col>
+        <ion-col size="2" class="card-footer">
+          <!-- Botones para vista TABLA (solo iconos) -->
+          <ion-button class="table-only-btn" color="tertiary" shape="round" (click)="editPrestamo(prestamo)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button class="table-only-btn" color="danger" shape="round" (click)="confirmDelete(prestamo)" *ngIf="!prestamo.fechaDevolucion">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+          <!-- Botones para vista CARDS (con texto) -->
+          <ion-button class="card-only-btn" color="tertiary" expand="block" (click)="editPrestamo(prestamo)">
+            <ion-icon name="create-outline" slot="start"></ion-icon>
+            Editar
+          </ion-button>
+          <ion-button class="card-only-btn" color="danger" expand="block" (click)="confirmDelete(prestamo)" *ngIf="!prestamo.fechaDevolucion">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
   <ion-fab vertical="bottom" horizontal="end" slot="fixed" style="padding: 15px;" *ngIf="showScrollToTop">
     <ion-fab-button color="secondary" (click)="scrollToTop()">
       <ion-icon name="chevron-up-circle"></ion-icon>

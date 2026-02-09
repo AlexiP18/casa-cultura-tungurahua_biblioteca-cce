@@ -16,34 +16,50 @@
       <ion-icon slot="start" name="cloud-upload-outline"></ion-icon>
       Importar CSV/Excel
     </ion-button>
+    <ion-button expand="full" size="medium" color="medium" shape="round" class="view-toggle-btn" (click)="toggleView()">
+      <ion-icon slot="start" [name]="viewMode === 'cards' ? 'grid-outline' : 'list-outline'"></ion-icon>
+      {{ viewMode === 'cards' ? 'Ver Tabla' : 'Ver Cards' }}
+    </ion-button>
     <input type="file" #fileInput style="display: none;" accept=".csv,.xlsx,.xls" (change)="onFileSelected($event)" />
   </div>
-  <ion-grid class="table">
-    <ion-row class="header-row">
-      <ion-col size="1" class="first"><strong>Código</strong></ion-col>
-      <ion-col size="3"><strong>Título</strong></ion-col>
-      <ion-col size="2"><strong>Autor</strong></ion-col>
-      <ion-col size="3"><strong>Ubicación</strong></ion-col>
-      <ion-col size="1"><strong>Ejemplares</strong></ion-col>
-      <ion-col size="2"><strong>Acciones</strong></ion-col>
-    </ion-row>
+  <div class="table-container" [class.table-mode]="viewMode === 'table'">
+    <ion-grid class="table" [class.force-table]="viewMode === 'table'">
+      <ion-row class="header-row">
+        <ion-col size="1" class="first"><strong>Código</strong></ion-col>
+        <ion-col size="3"><strong>Título</strong></ion-col>
+        <ion-col size="2"><strong>Autor</strong></ion-col>
+        <ion-col size="3"><strong>Ubicación</strong></ion-col>
+        <ion-col size="1"><strong>Ejemplares</strong></ion-col>
+        <ion-col size="2"><strong>Acciones</strong></ion-col>
+      </ion-row>
 
-    <ion-row *ngFor="let book of filteredBooks" class="rows ion-align-items-center">
-      <ion-col size="1" class="first">{{ book.id }}</ion-col>
-      <ion-col size="3">{{ book.titulo }}</ion-col>
-      <ion-col size="2">{{ book.autor }}</ion-col>
-      <ion-col size="3">Estante: {{ book.estanteria }}, Fila: {{book.fila}}, Caja: {{book.caja}}</ion-col>
-      <ion-col size="1">Ejemplares: {{ book.ejemplares }}, Prestados: {{book.prestados}}</ion-col>
-      <ion-col size="2">
-        <ion-button color="tertiary" shape="round" (click)="editBook(book)">
-          <ion-icon name="create-outline"></ion-icon>
-        </ion-button>
-        <ion-button color="primary" shape="round" (click)="confirmDelete(book)">
-          <ion-icon name="trash-outline"></ion-icon>
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+      <ion-row *ngFor="let book of filteredBooks" class="rows ion-align-items-center">
+        <ion-col size="1" class="first" data-label="Código:">{{ book.id }}</ion-col>
+        <ion-col size="3" data-label="Título:">{{ book.titulo }}</ion-col>
+        <ion-col size="2" data-label="Autor:">{{ book.autor }}</ion-col>
+        <ion-col size="3" data-label="Ubicación:">Est: {{ book.estanteria }}, Fila: {{book.fila}}, Caja: {{book.caja}}</ion-col>
+        <ion-col size="1" data-label="Ejemplares:">{{ book.ejemplares }} (Prest: {{book.prestados}})</ion-col>
+        <ion-col size="2" class="card-footer">
+          <!-- Botones para vista TABLA (solo iconos) -->
+          <ion-button class="table-only-btn" color="tertiary" shape="round" (click)="editBook(book)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button class="table-only-btn" color="danger" shape="round" (click)="confirmDelete(book)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+          <!-- Botones para vista CARDS (con texto) -->
+          <ion-button class="card-only-btn" color="tertiary" expand="block" (click)="editBook(book)">
+            <ion-icon name="create-outline" slot="start"></ion-icon>
+            Editar
+          </ion-button>
+          <ion-button class="card-only-btn" color="danger" expand="block" (click)="confirmDelete(book)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
   <ion-fab vertical="bottom" horizontal="end" slot="fixed" style="padding: 15px;" *ngIf="showScrollToTop">
     <ion-fab-button color="secondary" (click)="scrollToTop()">
       <ion-icon name="chevron-up-circle"></ion-icon>

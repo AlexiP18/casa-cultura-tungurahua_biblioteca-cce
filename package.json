@@ -8,6 +8,7 @@
     "ng": "ng",
     "build": "ng build --configuration production",
     "build:web": "ng build --configuration production",
+    "build:mobile": "ng build --configuration production && node fix-base-mobile.js",
     "postbuild": "node fix-base.js",
     "start": "ng serve",
     "start:server": "cd server && npm start",
@@ -18,7 +19,11 @@
     "test": "ng test",
     "lint": "ng lint",
     "dist": "npm run build && npm run postbuild && electron-builder",
-    "dist:win": "npm run build && npm run postbuild && electron-builder --win"
+    "dist:win": "npm run build && npm run postbuild && electron-builder --win",
+    "android:build": "npm run build:mobile && npx cap sync android",
+    "android:open": "npx cap open android",
+    "ios:build": "npm run build:mobile && npx cap sync ios",
+    "ios:open": "npx cap open ios"
   },
   "private": true,
   "dependencies": {

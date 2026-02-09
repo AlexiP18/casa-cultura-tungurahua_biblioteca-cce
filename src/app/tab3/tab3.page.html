@@ -13,48 +13,77 @@
       <ion-icon name="add-circle-outline"></ion-icon>
       Agregar Usuario
     </ion-button>
+    <ion-button expand="full" size="medium" color="medium" shape="round" class="view-toggle-btn" (click)="toggleView()">
+      <ion-icon slot="start" [name]="viewMode === 'cards' ? 'grid-outline' : 'list-outline'"></ion-icon>
+      {{ viewMode === 'cards' ? 'Ver Tabla' : 'Ver Cards' }}
+    </ion-button>
   </div>
-  <ion-grid class="table">
-    <ion-row class="header-row">
-      <ion-col size="1" class="first"><strong>Id</strong></ion-col>
-      <ion-col size="1"><strong>Nombres y Apellidos</strong></ion-col>
-      <ion-col size="1"><strong>Cédula</strong></ion-col>
-      <ion-col size="1"><strong>Profesión</strong></ion-col>
-      <ion-col size="1"><strong>Lugar de Trabajo</strong></ion-col>
-      <ion-col size="1"><strong>Tipo de Usuario</strong></ion-col>
-      <ion-col size="1"><strong>Edad</strong></ion-col>
-      <ion-col size="1"><strong>Dirección</strong></ion-col>
-      <ion-col size="1"><strong>Canton</strong></ion-col>
-      <ion-col size="1"><strong>Celular</strong></ion-col>
-      <ion-col size="1"><strong>Correo</strong></ion-col>
-    <ion-col size="1"><strong>Acciones</strong></ion-col>
-    </ion-row>
+  <div class="table-container" [class.table-mode]="viewMode === 'table'">
+    <ion-grid class="table" [class.force-table]="viewMode === 'table'">
+      <ion-row class="header-row">
+        <ion-col size="0.5" class="first"><strong>Id</strong></ion-col>
+        <ion-col size="1.1"><strong>Nombres y Apellidos</strong></ion-col>
+        <ion-col size="1.2"><strong>Cédula</strong></ion-col>
+        <ion-col size="0.9"><strong>Profesión</strong></ion-col>
+        <ion-col size="0.9"><strong>Lugar de Trabajo</strong></ion-col>
+        <ion-col size="0.7"><strong>Tipo Usuario</strong></ion-col>
+        <ion-col size="0.5"><strong>Edad</strong></ion-col>
+        <ion-col size="0.9"><strong>Dirección</strong></ion-col>
+        <ion-col size="1"><strong>Cantón</strong></ion-col>
+        <ion-col size="2"><strong>Celular</strong></ion-col>
+        <ion-col size="1.8"><strong>Correo</strong></ion-col>
+        <ion-col size="1.3"><strong>Acciones</strong></ion-col>
+      </ion-row>
 
-    <ion-row *ngFor="let user of filteredUsers" class="rows ion-align-items-center">
-      <ion-col size="1" class="first">{{ user.id }}</ion-col>
-      <ion-col size="1">{{ user.nombres }} {{user.apellidos}}</ion-col>
-      <ion-col size="1">{{ user.cedula }}</ion-col>
-      <ion-col size="1">{{ user.profesion }}</ion-col>
-      <ion-col size="1">{{ user.lugarTrabajo }}</ion-col>
-      <ion-col size="1" *ngIf="user.tipoUsuario ==0">{{ 'Niño' }}</ion-col>
-      <ion-col size="1" *ngIf="user.tipoUsuario ==1">{{ 'Joven' }}</ion-col>
-      <ion-col size="1" *ngIf="user.tipoUsuario ==2">{{ 'Adulto' }}</ion-col>
-      <ion-col size="1" *ngIf="user.tipoUsuario ==3">{{ 'Adulto Mayor' }}</ion-col>
-      <ion-col size="1">{{ user.edad }}</ion-col>
-      <ion-col size="1">{{ user.direccion }}</ion-col>
-      <ion-col size="1">{{ user.canton }}</ion-col>
-      <ion-col size="1">{{ user.celular }}</ion-col>
-      <ion-col size="1">{{ user.correo }}</ion-col>
-      <ion-col size="1">
-        <ion-button color="tertiary" shape="round" (click)="editUser(user)">
-          <ion-icon name="create-outline"></ion-icon>
-        </ion-button>
-        <ion-button color="primary" shape="round" (click)="confirmDelete(user)">
-          <ion-icon name="trash-outline"></ion-icon>
-        </ion-button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+      <ion-row *ngFor="let user of filteredUsers" class="rows ion-align-items-center">
+        <ion-col size="0.5" class="first" data-label="ID:">{{ user.id }}</ion-col>
+        <ion-col size="1.1" data-label="Nombre:">{{ user.nombres }} {{user.apellidos}}</ion-col>
+        <ion-col size="1.2" data-label="Cédula:">{{ user.cedula }}</ion-col>
+        <ion-col size="0.9" data-label="Profesión:">{{ user.profesion }}</ion-col>
+        <ion-col size="0.9" data-label="Trabajo:">{{ user.lugarTrabajo }}</ion-col>
+        <ion-col size="0.7" data-label="Tipo:" *ngIf="user.tipoUsuario ==0">{{ 'Niño' }}</ion-col>
+        <ion-col size="0.7" data-label="Tipo:" *ngIf="user.tipoUsuario ==1">{{ 'Joven' }}</ion-col>
+        <ion-col size="0.7" data-label="Tipo:" *ngIf="user.tipoUsuario ==2">{{ 'Adulto' }}</ion-col>
+        <ion-col size="0.7" data-label="Tipo:" *ngIf="user.tipoUsuario ==3">{{ 'Adulto Mayor' }}</ion-col>
+        <ion-col size="0.5" data-label="Edad:">{{ user.edad }}</ion-col>
+        <ion-col size="0.9" data-label="Dirección:">{{ user.direccion }}</ion-col>
+        <ion-col size="1" data-label="Cantón:">{{ user.canton }}</ion-col>
+        <ion-col size="2" data-label="Celular:" class="contact-col">
+          <ion-button fill="solid" size="small" class="call-btn call-btn-green" (click)="makeCall(user.celular)">
+            <ion-icon name="call"></ion-icon>
+          </ion-button>
+          <ion-chip class="contact-chip whatsapp-chip" (click)="openWhatsApp(user.celular)">
+            <ion-icon name="logo-whatsapp"></ion-icon>
+            <ion-label>{{ user.celular }}</ion-label>
+          </ion-chip>
+        </ion-col>
+        <ion-col size="1.8" data-label="Correo:" class="contact-col">
+          <ion-chip class="contact-chip email-chip" (click)="sendEmail(user.correo)">
+            <ion-icon name="mail"></ion-icon>
+            <ion-label>{{ user.correo }}</ion-label>
+          </ion-chip>
+        </ion-col>
+        <ion-col size="1.3" class="card-footer">
+          <!-- Botones para vista TABLA (solo iconos) -->
+          <ion-button class="table-only-btn" color="tertiary" shape="round" (click)="editUser(user)">
+            <ion-icon name="create-outline"></ion-icon>
+          </ion-button>
+          <ion-button class="table-only-btn" color="danger" shape="round" (click)="confirmDelete(user)">
+            <ion-icon name="trash-outline"></ion-icon>
+          </ion-button>
+          <!-- Botones para vista CARDS (con texto) -->
+          <ion-button class="card-only-btn" color="tertiary" expand="block" (click)="editUser(user)">
+            <ion-icon name="create-outline" slot="start"></ion-icon>
+            Editar
+          </ion-button>
+          <ion-button class="card-only-btn" color="danger" expand="block" (click)="confirmDelete(user)">
+            <ion-icon name="trash-outline" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
   <ion-fab vertical="bottom" horizontal="end" slot="fixed" style="padding: 15px;" *ngIf="showScrollToTop">
     <ion-fab-button color="secondary" (click)="scrollToTop()">
       <ion-icon name="chevron-up-circle"></ion-icon>

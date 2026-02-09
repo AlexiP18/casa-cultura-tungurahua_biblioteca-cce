@@ -29,7 +29,7 @@ export class Tab1Page {
   scrollToTop() {
     this.content.scrollToTop(300);
   }
-  
+
   prestamos: Prestamo[] = [];
   filteredPrestamos: Prestamo[] = [];
   searchTerm: string = '';
@@ -37,6 +37,11 @@ export class Tab1Page {
   limit = 25; // Número de libros a cargar por petición
   loading = false;
   selectedFilter: string = 'id'; // Filtro por defecto
+  viewMode: 'cards' | 'table' = 'cards'; // Vista por defecto en móvil
+
+  toggleView() {
+    this.viewMode = this.viewMode === 'cards' ? 'table' : 'cards';
+  }
 
 
 
@@ -60,7 +65,7 @@ export class Tab1Page {
           this.cdr.detectChanges();
         };
   }
-  
+
   async addPrestamo(){
     let success = await this.utils.presentModal({
       component: AddPrestamoComponent,

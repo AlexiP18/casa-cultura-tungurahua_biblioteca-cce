@@ -1,5 +1,6 @@
 import { Component, inject, Input, OnInit } from '@angular/core';
 import { ModalController, NavController, ToastController } from '@ionic/angular';
+import { Router } from '@angular/router';
 import { UtilsService } from 'src/app/services/utils.service';
 
 @Component({
@@ -14,12 +15,13 @@ export class HeaderComponent  implements OnInit {
   @Input() showBackButton: boolean = false;
   @Input() showCloseSessionButton: boolean = false;
   @Input() isModal: boolean = false;
-  
+
 
   navigateCtrl = inject(NavController);
   toastCtrl = inject(ToastController);
+  router = inject(Router);
   utils = inject(UtilsService);
-  
+
   constructor() { }
 
   ngOnInit() {}
@@ -29,17 +31,21 @@ export class HeaderComponent  implements OnInit {
   }
 
   async closeSession() {
-    const user = JSON.parse(localStorage.getItem('user'));
-    if (user){
-      localStorage.removeItem('user');
-      this.navigateCtrl.navigateRoot('/login');
-      const toast = await this.toastCtrl.create({
-              message: 'Sesión cerrada exitosamente',
-              duration: 2000,
-              color: 'success',
-            });
-            await toast.present();
-    }
+    // Limpiar todos los datos de sesión
+    localStorage.removeItem('user');
+    localStorage.removeItem('token');
+    sessionStorage.clear();
+
+    // Mostrar mensaje de éxito
+    const toast = await this.toastCtrl.create({
+      message: 'Sesión cerrada exitosamente',
+      duration: 2000,
+      color: 'success',
+    });
+    await toast.present();
+
+    // Navegar al login reemplazando el historial para evitar volver atrás
+    this.router.navigate(['/login'], { replaceUrl: true });
   }
 
   dismissModal()
@@ -47,5 +53,5 @@ export class HeaderComponent  implements OnInit {
     this.utils.dismissModal()
   }
 
-  
+
 }

@@ -223,3 +223,461 @@ ion-modal ion-header {
 ion-modal ion-toolbar {
   --background: #ffffff !important;
 }
+
+/* ============================================
+   ESTILOS RESPONSIVOS PARA MÓVIL - TABLAS
+   ============================================ */
+
+/* Botón de cambio de vista - solo visible en móvil */
+.view-toggle-btn {
+  display: none !important;
+}
+
+@media screen and (max-width: 768px) {
+  .view-toggle-btn {
+    display: block !important;
+  }
+}
+
+/* Contenedor de tabla */
+.table-container {
+  width: 100%;
+}
+
+/* Cuando está en modo tabla con scroll horizontal */
+.table-container.table-mode {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+}
+
+.table-container.table-mode .table {
+  min-width: 900px !important;
+}
+
+.table-container.table-mode .table .header-row {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  background: var(--ion-color-tertiary) !important;
+  border-radius: 8px 8px 0 0 !important;
+}
+
+.table-container.table-mode .table .header-row ion-col {
+  padding: 10px 6px !important;
+  text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.table-container.table-mode .table .header-row ion-col.first {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+.table-container.table-mode .table .header-row ion-col strong {
+  color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+}
+
+.table-container.table-mode .table .rows {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  flex-direction: row !important;
+  background: #ffffff !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-bottom: 1px solid #e9ecef !important;
+}
+
+.table-container.table-mode .table .rows ion-col {
+  padding: 8px 6px !important;
+  font-size: 12px !important;
+  display: flex !important;
+  align-items: center !important;
+  border-bottom: none !important;
+  text-align: left !important;
+  word-break: break-word !important;
+}
+
+.table-container.table-mode .table .rows ion-col.first {
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+.table-container.table-mode .table .rows ion-col::before {
+  display: none !important;
+}
+
+.table-container.table-mode .table .rows ion-col:last-child {
+  justify-content: flex-start !important;
+  padding-top: 8px !important;
+}
+
+/* En modo TABLA: mostrar botones tabla, ocultar botones card */
+.table-container.table-mode .table .rows .card-only-btn {
+  display: none !important;
+}
+
+.table-container.table-mode .table .rows .table-only-btn {
+  display: inline-flex !important;
+}
+
+/* En modo TABLA: el card-footer se comporta como columna normal */
+.table-container.table-mode .table .rows ion-col.card-footer {
+  background: transparent !important;
+  flex-direction: row !important;
+  gap: 4px !important;
+}
+
+/* Contenedor de tabla con scroll horizontal */
+.table {
+  width: 100%;
+}
+
+/* Por defecto en desktop: mostrar botones tabla, ocultar botones card */
+.card-only-btn {
+  display: none !important;
+}
+
+.table-only-btn {
+  display: inline-flex !important;
+}
+
+/* En móvil (pantallas menores a 768px) - Vista Cards por defecto */
+@media screen and (max-width: 768px) {
+
+  /* Ocultar el header de la tabla en móvil (modo cards) */
+  .table:not(.force-table) .header-row {
+    display: none !important;
+  }
+
+  /* Convertir filas en cards */
+  .table:not(.force-table) .rows {
+    display: flex !important;
+    flex-direction: column !important;
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    margin: 10px 8px !important;
+    padding: 0 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+    border: 1px solid #e0e0e0 !important;
+    overflow: hidden !important;
+  }
+
+  /* Cada campo como fila con 2 columnas */
+  .table:not(.force-table) .rows ion-col {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    padding: 10px 12px !important;
+    font-size: 14px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    background: #ffffff !important;
+  }
+
+  .table:not(.force-table) .rows ion-col:nth-child(odd) {
+    background: #fafafa !important;
+  }
+
+  /* Etiquetas para cada campo - columna izquierda */
+  .table:not(.force-table) .rows ion-col::before {
+    content: attr(data-label);
+    font-weight: 700 !important;
+    color: #333333 !important;
+    min-width: 110px !important;
+    width: 110px !important;
+    flex-shrink: 0 !important;
+    margin-right: 12px !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+  }
+
+  /* Footer de la card con botones */
+  .table:not(.force-table) .rows ion-col.card-footer {
+    border-bottom: none !important;
+    background: #f5f5f5 !important;
+    padding: 12px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+  }
+
+  .table:not(.force-table) .rows ion-col.card-footer::before {
+    display: none !important;
+  }
+
+  .table:not(.force-table) .rows ion-col.card-footer ion-button.card-only-btn {
+    flex: 1 !important;
+    margin: 0 !important;
+    height: 40px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+  }
+
+  /* En modo CARDS: mostrar botones card, ocultar botones tabla */
+  .table:not(.force-table) .rows .card-only-btn {
+    display: inline-flex !important;
+  }
+
+  .table:not(.force-table) .rows .table-only-btn {
+    display: none !important;
+  }
+
+  /* Contactos en móvil cards */
+  .table:not(.force-table) .rows ion-col.contact-col {
+    flex-wrap: wrap !important;
+  }
+
+  .table:not(.force-table) .rows ion-col.contact-col .call-btn {
+    margin-right: 8px !important;
+  }
+
+  .table:not(.force-table) .rows ion-col.contact-col .contact-chip {
+    margin: 4px 0 !important;
+  }
+
+  /* Mejorar badges en móvil */
+  .table:not(.force-table) .rows ion-badge {
+    font-size: 12px !important;
+    padding: 6px 12px !important;
+  }
+
+  /* Opciones de búsqueda y filtros en móvil */
+  .options {
+    flex-direction: column !important;
+    padding: 8px !important;
+  }
+
+  .options ion-searchbar {
+    width: 100% !important;
+    margin-bottom: 8px !important;
+  }
+
+  .options ion-select {
+    width: 100% !important;
+    margin-bottom: 8px !important;
+  }
+
+  .options ion-button {
+    width: 100% !important;
+    margin: 4px 0 !important;
+  }
+}
+
+/* Tablets (768px - 1024px) */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .table .header-row {
+    background: var(--ion-color-tertiary) !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+
+  .table .header-row ion-col,
+  .table .rows ion-col {
+    font-size: 12px !important;
+    padding: 4px 2px !important;
+    text-align: left !important;
+  }
+
+  .table .header-row ion-col.first,
+  .table .rows ion-col.first {
+    text-align: center !important;
+  }
+
+  .table .header-row ion-col strong {
+    font-size: 11px !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    color: #ffffff !important;
+  }
+
+  .table .rows ion-col {
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* Desktop - Headers más compactos */
+@media screen and (min-width: 1025px) {
+  .table .header-row {
+    background: var(--ion-color-tertiary) !important;
+    border-radius: 8px 8px 0 0 !important;
+  }
+
+  .table .header-row ion-col {
+    padding: 12px 6px !important;
+    text-align: left !important;
+  }
+
+  .table .header-row ion-col.first {
+    text-align: center !important;
+  }
+
+  .table .header-row ion-col strong {
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+  }
+
+  .table .rows {
+    border-bottom: 1px solid #e9ecef !important;
+  }
+
+  .table .rows ion-col {
+    text-align: left !important;
+  }
+
+  .table .rows ion-col.first {
+    text-align: center !important;
+  }
+
+  .table .rows:hover {
+    background-color: #f8f9fa !important;
+  }
+}
+
+/* ============================================
+   ESTILOS PARA CHIPS DE CONTACTO
+   ============================================ */
+
+/* Columna de contacto */
+.contact-col {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+/* Chip de contacto base */
+.contact-chip {
+  cursor: pointer !important;
+  margin: 2px !important;
+  font-size: 11px !important;
+  height: auto !important;
+  padding: 4px 8px !important;
+  max-width: 100% !important;
+}
+
+.contact-chip ion-icon {
+  font-size: 14px !important;
+  margin-right: 4px !important;
+}
+
+.contact-chip ion-label {
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 120px !important;
+}
+
+/* Chip de WhatsApp - Verde oscuro bien visible */
+.whatsapp-chip {
+  --background: #25D366 !important;
+  background: #25D366 !important;
+}
+
+.whatsapp-chip ion-icon {
+  color: #ffffff !important;
+}
+
+.whatsapp-chip ion-label {
+  color: #ffffff !important;
+  max-width: 100px !important;
+}
+
+.whatsapp-chip:hover,
+.whatsapp-chip:active {
+  --background: #128C7E !important;
+  background: #128C7E !important;
+  transform: scale(1.02);
+}
+
+/* Chip de Email - Azul oscuro bien visible */
+.email-chip {
+  --background: #0066cc !important;
+  background: #0066cc !important;
+}
+
+.email-chip ion-icon {
+  color: #ffffff !important;
+}
+
+.email-chip ion-label {
+  color: #ffffff !important;
+  max-width: 140px !important;
+}
+
+.email-chip:hover,
+.email-chip:active {
+  --background: #004499 !important;
+  background: #004499 !important;
+  transform: scale(1.02);
+}
+
+/* Botón de llamada */
+.call-btn {
+  --padding-start: 6px !important;
+  --padding-end: 6px !important;
+  min-height: 28px !important;
+  margin: 0 4px 0 0 !important;
+  --background: #007bff !important;
+  --color: #ffffff !important;
+}
+
+/* Botón de llamada verde oscuro */
+.call-btn-green {
+  --background: #1a7f37 !important;
+  background: #1a7f37 !important;
+}
+
+.call-btn-green:hover,
+.call-btn-green:active {
+  --background: #145c29 !important;
+  background: #145c29 !important;
+}
+
+.call-btn ion-icon {
+  font-size: 16px !important;
+  color: #ffffff !important;
+}
+
+/* Estilos en modo tabla para contactos */
+.table-container.table-mode .contact-col {
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+}
+
+.table-container.table-mode .contact-chip ion-label {
+  max-width: 90px !important;
+  font-size: 10px !important;
+}
+
+/* En móvil modo cards */
+@media screen and (max-width: 768px) {
+  .table:not(.force-table) .contact-col {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    flex-wrap: wrap !important;
+  }
+
+  .table:not(.force-table) .contact-chip {
+    margin: 4px 2px !important;
+  }
+
+  .table:not(.force-table) .contact-chip ion-label {
+    max-width: 150px !important;
+    font-size: 12px !important;
+  }
+
+  .table:not(.force-table) .email-chip ion-label {
+    max-width: 180px !important;
+  }
+}

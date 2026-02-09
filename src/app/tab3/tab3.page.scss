@@ -23,11 +23,11 @@ ion-select {
   max-width: 300px;
 }
 
-.table{
-  width: 90%;
+.table {
+  width: 100%;
 }
 
-.options{
+.options {
   padding-top: 40px;
   padding-bottom: 5px;
   width: 80%;
@@ -37,38 +37,93 @@ ion-select {
   align-items: center;
   margin: 0 auto;
 }
-.header-row {
-  text-align: start;
-  background-color: var(--ion-color-tertiary);
-  padding: 8px 0;
-  color: white;
+
+/* =========================================
+   ESTILOS TABLA
+   ========================================= */
+
+.table-container {
+  width: 95%;
+  margin: 0 auto;
+  border: 1px solid #ddd;
   border-radius: 8px;
-  font-weight: bold;
-  position: sticky;
-  top: 5px; /* se queda pegado en la parte superior */
-  z-index: 10; /* por encima del resto */
-  background-color: var(--ion-color-tertiary); /* asegúrate de tener fondo */
+  background: white;
+  overflow-x: auto;
+  /* Habilitar scroll horizontal */
 }
 
-.first{
-  padding-left: 20px;
-  padding-right: -20px;
+.table {
+  width: 100%;
+  min-width: 1200px;
+  /* Ancho mínimo para forzar el scroll */
+}
+
+/* Header de la tabla */
+.header-row {
+  background-color: var(--ion-color-tertiary);
+  color: white;
+  font-weight: bold;
+  border-radius: 8px 8px 0 0;
+  margin-bottom: 0;
+}
+
+.header-row ion-col {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+}
+
+/* Filas de datos */
+.rows {
+  background-color: white;
+  border-bottom: 1px solid #eee;
+}
+
+.rows:last-child {
+  border-bottom: none;
+}
+
+.rows ion-col {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #333;
+}
+
+/* Aplicar nowrap SOLO en vista de tabla (pantallas grandes o contenedor de tabla) */
+.table-container ion-row {
+  flex-wrap: nowrap;
+}
+
+/* En vista móvil (Cards), permitimos el comportamiento natural */
+@media screen and (max-width: 768px) {
+  ion-row {
+    flex-wrap: wrap !important;
+  }
+
+  .table {
+    min-width: 100% !important;
+    /* CRÍTICO: En móvil, la tabla no debe forzar ancho para scroll */
+  }
+
+  .table-container {
+    overflow-x: hidden;
+    /* Opcional: evitar scroll lateral si no es necesario en cards */
+  }
 }
 
 ion-row {
   border-bottom: 1px solid #ddd;
   padding: 8px 0;
-}
-
-.rows {
-  background-color: white;
-  margin-top: 16PX;
-  margin-bottom: 16px;
-  border-radius: 8px;
+  /* CRÍTICO: Evita el salto de línea, fuerza el scroll horizontal */
 }
 
 @media screen and (max-width: 768px) {
-  .options{
+  .options {
     flex-direction: column;
-  } 
+  }
 }
+
+/* Ocultar columnas menos importantes en pantallas muy pequeñas si se desea, 
+   o dejar que Ionic maneje el wrap/stack en el media query de mobile existente */
