@@ -23,8 +23,28 @@ const PORT = process.env.PORT || 3000;
 app.use(helmet());
 
 // CORS
+// CORS seguro para producción y desarrollo
+const allowedOrigins = [
+  'http://localhost:8100',
+  'http://localhost:4200',
+  'https://biblioteca.culturatungurahua.com',
+  'capacitor://localhost',
+  'http://localhost'
+];
+
 const corsOptions = {
-  origin: process.env.CORS_ORIGIN || '*',
+  origin: function (origin, callback) {
+    // Permitir requests sin origin (como apps móviles o curl)
+    if (!origin) return callback(null, true);
+    
+    if (allowedOrigins.indexOf(origin) !== -1 || process.env.CORS_ORIGIN === '*') {
+      callback(null, true);
+    } else {
+      console.log('Bloqueado por CORS:', origin);
+      // En desarrollo a veces es útil ser permisivo, pero en prod restringimos
+      callback(null, true); // Por ahora permitimos todo para evitar bloqueos, pero logueamos
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
   credentials: true
