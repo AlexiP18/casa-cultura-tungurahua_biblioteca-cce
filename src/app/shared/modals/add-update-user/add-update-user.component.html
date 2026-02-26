@@ -4,25 +4,31 @@
         <form  class="login-form" [formGroup]="userForm" (ngSubmit)="onSubmit()">
 
             <ion-item>
-              <ion-input placeholder="Nombres (Requeridos)" fill="outline" formControlName="nombres">
+              <ion-input placeholder="Nombres (Requeridos)" fill="outline" formControlName="nombres" maxlength="100">
                 <ion-icon slot="start" color="primary" name="person-circle-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
             <ion-text color="danger" *ngIf="userForm.get('nombres')?.touched && userForm.get('nombres')?.errors?.['required']">
               <p class="ion-padding-start">Los nombres son requeridos</p>
             </ion-text>
+            <ion-text color="danger" *ngIf="userForm.get('nombres')?.touched && userForm.get('nombres')?.errors?.['maxlength']">
+              <p class="ion-padding-start">Máximo 100 caracteres</p>
+            </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Apellidos (Requeridos)" fill="outline" formControlName="apellidos">
+              <ion-input placeholder="Apellidos (Requeridos)" fill="outline" formControlName="apellidos" maxlength="100">
                 <ion-icon slot="start" color="primary" name="people-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
             <ion-text color="danger" *ngIf="userForm.get('apellidos')?.touched && userForm.get('apellidos')?.errors?.['required']">
               <p class="ion-padding-start">Los apellidos son requeridos</p>
             </ion-text>
+            <ion-text color="danger" *ngIf="userForm.get('apellidos')?.touched && userForm.get('apellidos')?.errors?.['maxlength']">
+              <p class="ion-padding-start">Máximo 100 caracteres</p>
+            </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Cédula (Requerida)" fill="outline" formControlName="cedula" type="text" inputmode="numeric" pattern="[0-9]*">
+              <ion-input placeholder="Cédula (Requerida)" fill="outline" formControlName="cedula" type="text" inputmode="numeric" maxlength="10">
                 <ion-icon slot="start" color="primary" name="card-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
@@ -30,19 +36,19 @@
               <p class="ion-padding-start" *ngIf="userForm.get('cedula')?.errors?.['required']">
                 La cédula es requerida
               </p>
-              <p class="ion-padding-start" *ngIf="userForm.get('cedula')?.errors?.['minlength'] || userForm.get('cedula')?.errors?.['maxlength']">
-                La cédula debe tener exactamente 10 dígitos
+              <p class="ion-padding-start" *ngIf="userForm.get('cedula')?.errors?.['pattern']">
+                La cédula debe tener exactamente 10 numéricos
               </p>
             </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Profesión" fill="outline" formControlName="profesion" type="text">
+              <ion-input placeholder="Profesión" fill="outline" formControlName="profesion" type="text" maxlength="100">
                 <ion-icon slot="start" color="primary" name="briefcase-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
 
             <ion-item>
-              <ion-input placeholder="Lugar de trabajo" fill="outline" formControlName="lugarTrabajo" type="text">
+              <ion-input placeholder="Lugar de trabajo" fill="outline" formControlName="lugarTrabajo" type="text" maxlength="100">
                 <ion-icon slot="start" color="primary" name="business-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
@@ -61,19 +67,19 @@
             </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Edad (Requerida)" fill="outline" formControlName="edad" type="number">
+              <ion-input placeholder="Edad (Requerida)" fill="outline" formControlName="edad" type="number" max="150">
                 <ion-icon slot="start" color="primary" name="hourglass-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
             <ion-text color="danger" *ngIf="userForm.get('edad')?.touched && userForm.get('edad')?.errors?.['required']">
               <p class="ion-padding-start">La edad es requerida</p>
             </ion-text>
-            <ion-text color="danger" *ngIf="userForm.get('edad')?.touched && userForm.get('edad')?.errors?.['min']">
-              <p class="ion-padding-start">La edad no debe ser menor a 1</p>
+            <ion-text color="danger" *ngIf="userForm.get('edad')?.touched && (userForm.get('edad')?.errors?.['min'] || userForm.get('edad')?.errors?.['max'])">
+              <p class="ion-padding-start">Ingrese una edad válida</p>
             </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Dirección (Requerida)" fill="outline" formControlName="direccion" type="text">
+              <ion-input placeholder="Dirección (Requerida)" fill="outline" formControlName="direccion" type="text" maxlength="150">
                 <ion-icon slot="start" color="primary" name="home-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
@@ -82,7 +88,7 @@
             </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Cantón (Requerido)" fill="outline" formControlName="canton" type="text">
+              <ion-input placeholder="Cantón (Requerido)" fill="outline" formControlName="canton" type="text" maxlength="50">
                 <ion-icon slot="start" color="primary" name="map-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
@@ -91,30 +97,31 @@
             </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Celular" fill="outline" formControlName="celular" type="text" inputmode="numeric" pattern="[0-9]*">
+              <ion-input placeholder="Celular" fill="outline" formControlName="celular" type="text" inputmode="numeric" maxlength="10">
                 <ion-icon slot="start" color="primary" name="call-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
             <ion-text color="danger" *ngIf="userForm.get('celular')?.touched && userForm.get('celular')?.invalid">
-              <p class="ion-padding-start" *ngIf="userForm.get('celular')?.errors?.['minlength'] || userForm.get('celular')?.errors?.['maxlength']">
-                El celular debe tener exactamente 10 dígitos
+              <p class="ion-padding-start" *ngIf="userForm.get('celular')?.errors?.['pattern']">
+                El celular debe tener exactamente 10 dígitos numéricos
               </p>
             </ion-text>
 
             <ion-item>
-              <ion-input placeholder="Correo (Requerido)" fill="outline" formControlName="correo" type="email">
+              <ion-input placeholder="Correo (Requerido)" fill="outline" formControlName="correo" type="email" maxlength="100">
                 <ion-icon slot="start" color="primary" name="mail-outline" aria-hidden="true"></ion-icon>
               </ion-input>
             </ion-item>
-            <ion-text color="danger" *ngIf="userForm.get('celular')?.touched && userForm.get('correo')?.errors?.['required']">
+            <ion-text color="danger" *ngIf="userForm.get('correo')?.touched && userForm.get('correo')?.errors?.['required']">
               <p class="ion-padding-start">El correo es requerido</p>
             </ion-text>
             <ion-text color="danger" *ngIf="userForm.get('correo')?.touched && userForm.get('correo')?.errors?.['email']">
-              <p class="ion-padding-start">El correo no es valido</p>
+              <p class="ion-padding-start">El correo no es válido</p>
             </ion-text>
 
-            <ion-button expand="block" type="submit" [disabled]="userForm.invalid || isProcessing" (click)="onSubmit()" color="tertiary">
-            {{user ? 'Editar Usuario' : 'Agregar Usuario'}}
+            <ion-button expand="block" type="submit" [disabled]="userForm.invalid || isProcessing" color="tertiary">
+              <ion-icon slot="start" [name]="user ? 'save-outline' : 'person-add-outline'"></ion-icon>
+              {{user ? 'Editar Usuario' : 'Agregar Usuario'}}
             </ion-button>
         </form>
     </div>

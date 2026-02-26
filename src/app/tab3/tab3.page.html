@@ -23,8 +23,8 @@
       <ion-row class="header-row">
         <ion-col size="0.5" class="first"><strong>Id</strong></ion-col>
         <ion-col size="1.1"><strong>Nombres y Apellidos</strong></ion-col>
-        <ion-col size="1.2"><strong>Cédula</strong></ion-col>
-        <ion-col size="0.9"><strong>Profesión</strong></ion-col>
+        <ion-col size="0.9"><strong>Cédula</strong></ion-col>
+        <ion-col size="1.2"><strong>Profesión</strong></ion-col>
         <ion-col size="0.9"><strong>Lugar de Trabajo</strong></ion-col>
         <ion-col size="0.7"><strong>Tipo Usuario</strong></ion-col>
         <ion-col size="0.5"><strong>Edad</strong></ion-col>
@@ -38,8 +38,8 @@
       <ion-row *ngFor="let user of filteredUsers" class="rows ion-align-items-center">
         <ion-col size="0.5" class="first" data-label="ID:">{{ user.id }}</ion-col>
         <ion-col size="1.1" data-label="Nombre:">{{ user.nombres }} {{user.apellidos}}</ion-col>
-        <ion-col size="1.2" data-label="Cédula:">{{ user.cedula }}</ion-col>
-        <ion-col size="0.9" data-label="Profesión:">{{ user.profesion }}</ion-col>
+        <ion-col size="0.9" data-label="Cédula:">{{ user.cedula }}</ion-col>
+        <ion-col size="1.2" data-label="Profesión:">{{ user.profesion }}</ion-col>
         <ion-col size="0.9" data-label="Trabajo:">{{ user.lugarTrabajo }}</ion-col>
         <ion-col size="0.7" data-label="Tipo:" *ngIf="user.tipoUsuario ==0">{{ 'Niño' }}</ion-col>
         <ion-col size="0.7" data-label="Tipo:" *ngIf="user.tipoUsuario ==1">{{ 'Joven' }}</ion-col>

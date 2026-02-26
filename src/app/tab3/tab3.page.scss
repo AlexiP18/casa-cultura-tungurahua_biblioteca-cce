@@ -48,8 +48,10 @@ ion-select {
   border: 1px solid #ddd;
   border-radius: 8px;
   background: white;
-  overflow-x: auto;
-  /* Habilitar scroll horizontal */
+  overflow: auto;
+  /* Scroll horizontal Y vertical dentro del contenedor */
+  max-height: 72vh;
+  /* Altura máxima para que sticky funcione aquí */
 }
 
 .table {
@@ -65,6 +67,11 @@ ion-select {
   font-weight: bold;
   border-radius: 8px 8px 0 0;
   margin-bottom: 0;
+  position: sticky;
+  top: 0;
+  /* se pega al borde superior del contenedor */
+  z-index: 10;
+  /* por encima del resto */
 }
 
 .header-row ion-col {
@@ -127,3 +134,41 @@ ion-row {
 
 /* Ocultar columnas menos importantes en pantallas muy pequeñas si se desea, 
    o dejar que Ionic maneje el wrap/stack en el media query de mobile existente */
+
+/* =========================================
+   SCROLLBARS PERSONALIZADOS
+   ========================================= */
+
+/* Firefox */
+.table-container {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(29, 86, 149, 0.4) transparent;
+  /* Azul institucional semitransparente */
+}
+
+/* Chrome, Edge, Safari */
+.table-container::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: rgba(29, 86, 149, 0.4);
+  /* Azul institucional */
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(29, 86, 149, 0.7);
+}
+
+.table-container::-webkit-scrollbar-corner {
+  background: transparent;
+}

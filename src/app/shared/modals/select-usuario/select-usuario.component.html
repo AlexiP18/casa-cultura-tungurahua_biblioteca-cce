@@ -22,7 +22,9 @@
       <ion-col size="5">{{ user.nombres }} {{user.apellidos}}</ion-col>
       <ion-col size="3">{{ user.cedula }}</ion-col>
       <ion-col size="3">
-        <ion-label color="tertiary" (click)="select(user)" button>Seleccionar</ion-label>
+        <ion-button color="tertiary" shape="round" fill="clear" (click)="select(user)">
+          <ion-icon slot="icon-only" name="checkmark-circle" style="font-size: 28px;"></ion-icon>
+        </ion-button>
       </ion-col>
     </ion-row>
   </ion-grid>

@@ -23,17 +23,17 @@ export class AddUpdateUserComponent  implements OnInit {
 
   constructor(private modalController: ModalController) {
     this.userForm = this.fb.group({
-      nombres: ['', [Validators.required]],
-      apellidos: ['', [Validators.required]],
-      cedula: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(10)]],
-      profesion: ['', []],
-      lugarTrabajo: ['', []],
+      nombres: ['', [Validators.required, Validators.maxLength(100)]],
+      apellidos: ['', [Validators.required, Validators.maxLength(100)]],
+      cedula: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
+      profesion: ['', [Validators.maxLength(100)]],
+      lugarTrabajo: ['', [Validators.maxLength(100)]],
       tipoUsuario: [, [Validators.required]],
-      edad: [, [Validators.required, Validators.min(1)]],
-      direccion: ['', [Validators.required]],
-      canton: ['', [Validators.required]],
-      celular: ['', [Validators.minLength(10), Validators.maxLength(10)]],
-      correo: ['', [Validators.required, Validators.email]],
+      edad: [, [Validators.required, Validators.min(1), Validators.max(150)]],
+      direccion: ['', [Validators.required, Validators.maxLength(150)]],
+      canton: ['', [Validators.required, Validators.maxLength(50)]],
+      celular: ['', [Validators.pattern(/^[0-9]{10}$/)]],
+      correo: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
     });
   }
 

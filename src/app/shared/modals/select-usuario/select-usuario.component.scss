@@ -23,11 +23,11 @@ ion-select {
   max-width: 300px;
 }
 
-.table{
+.table {
   width: 90%;
 }
 
-.options{
+.options {
   padding-top: 40px;
   padding-bottom: 5px;
   width: 80%;
@@ -37,6 +37,7 @@ ion-select {
   align-items: center;
   margin: 0 auto;
 }
+
 .header-row {
   text-align: start;
   background-color: var(--ion-color-tertiary);
@@ -45,12 +46,15 @@ ion-select {
   border-radius: 8px;
   font-weight: bold;
   position: sticky;
-  top: 5px; /* se queda pegado en la parte superior */
-  z-index: 10; /* por encima del resto */
-  background-color: var(--ion-color-tertiary); /* asegúrate de tener fondo */
+  top: 5px;
+  /* se queda pegado en la parte superior */
+  z-index: 10;
+  /* por encima del resto */
+  background-color: var(--ion-color-tertiary);
+  /* asegúrate de tener fondo */
 }
 
-.first{
+.first {
   padding-left: 20px;
   padding-right: -20px;
 }
@@ -68,7 +72,26 @@ ion-row {
 }
 
 @media screen and (max-width: 768px) {
-  .options{
+  .options {
     flex-direction: column;
-  } 
+  }
+}
+
+/* Efecto hover interactivo para botones de selección */
+.rows ion-button {
+  transition: all 0.2s ease-in-out;
+}
+
+.rows ion-button:hover {
+  transform: scale(1.15);
+  /* Crece ligeramente */
+  background: rgba(var(--ion-color-tertiary-rgb), 0.15);
+  /* Fondo sutil redondo */
+  border-radius: 50%;
+  /* Asegurar que el hover state se mantenga redondo */
+}
+
+.rows ion-button:active {
+  transform: scale(0.95);
+  /* Efecto de click (hundido) */
 }
